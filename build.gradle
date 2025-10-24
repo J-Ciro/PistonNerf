@@ -1,0 +1,38 @@
+plugins {
+    id 'java'  // Solo Java—sin Shadow
+}
+
+group = 'com.Bluah'
+version = '1.0-SNAPSHOT'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17  // O VERSION_1_8 si prefieres (agrega options.compilerArgs += ['-Xlint:-options'] para silenciar warnings)
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+repositories {
+    maven {
+        name = 'spigotmc-repo'
+        url = 'https://hub.spigotmc.org/nexus/content/repositories/snapshots/'
+    }
+    mavenCentral()
+}
+
+dependencies {
+    compileOnly 'org.spigotmc:spigot-api:1.20.4-R0.1-SNAPSHOT'
+}
+
+processResources {
+    filesMatching('plugin.yml') {
+        expand(project.properties)
+    }
+}
+
+// JAR normal (sin shading)
+jar {
+    archiveBaseName = 'PistoNerf'  // Nombre del JAR
+    archiveClassifier = ''  // Sin extra
+    from {
+        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }  // Opcional: incluye deps si necesitas, pero no para Spigot
+    }
+}
